@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lei dos Gases Gerais — Monitoria de Física</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --card: #161c2e;
+    --border: #1e2a45;
+    --accent: #4f9cf9;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --danger: #f87171;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --highlight: #fbbf24;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,156,249,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,156,249,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(79,156,249,0.12);
+    border: 1px solid rgba(79,156,249,0.3);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #e2e8f0 0%, #4f9cf9 50%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+  }
+
+  .subtitle strong { color: var(--accent3); font-weight: 600; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title span.icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:hover {
+    border-color: rgba(79,156,249,0.3);
+    transition: border-color 0.3s;
+  }
+
+  /* LAW CARDS */
+  .law-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .law-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .law-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .law-card.boyle::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .law-card.charles::before { background: linear-gradient(90deg, var(--danger), transparent); }
+  .law-card.gay::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .law-card.general::before { background: linear-gradient(90deg, var(--highlight), var(--accent2)); }
+
+  .law-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .law-subtitle {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .law-desc {
+    font-size: 0.92rem;
+    color: #94a3b8;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  /* FORMULA BOX */
+  .formula {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .formula.boyle { color: var(--accent); }
+  .formula.charles { color: var(--danger); }
+  .formula.gay { color: var(--accent3); }
+  .formula.general { color: var(--highlight); }
+
+  .condition {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .condition strong { color: var(--text); }
+
+  /* VARIABLE TABLE */
+  .var-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-top: 8px;
+  }
+
+  .var-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .var-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(30,42,69,0.5);
+    vertical-align: top;
+  }
+
+  .var-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--accent2);
+  }
+
+  /* TIPS */
+  .tip {
+    background: rgba(52,211,153,0.07);
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    color: #a7f3d0;
+    margin-top: 16px;
+  }
+
+  .tip strong { color: var(--accent3); }
+
+  /* ALERT */
+  .alert {
+    background: rgba(251,191,36,0.07);
+    border-left: 3px solid var(--highlight);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    color: #fde68a;
+    margin-top: 12px;
+  }
+
+  .alert strong { color: var(--highlight); }
+
+  /* EXERCISES */
+  .exercises-section { margin-top: 48px; }
+
+  .ex-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.5s ease both;
+    position: relative;
+  }
+
+  .ex-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+
+  .ex-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .ex-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .ex-body {
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+    margin-bottom: 18px;
+  }
+
+  .ex-body strong { color: var(--text); }
+
+  /* GABARITO TOGGLE */
+  .gabarito-toggle {
+    background: rgba(79,156,249,0.1);
+    border: 1px solid rgba(79,156,249,0.25);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .gabarito-toggle:hover {
+    background: rgba(79,156,249,0.2);
+    border-color: rgba(79,156,249,0.5);
+  }
+
+  .gabarito-box {
+    display: none;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #cbd5e1;
+  }
+
+  .gabarito-box.show { display: block; animation: fadeUp 0.3s ease; }
+
+  .gabarito-box .answer-highlight {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent3);
+    display: block;
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: rgba(52,211,153,0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(52,211,153,0.2);
+  }
+
+  .step {
+    margin-top: 10px;
+    padding-left: 14px;
+    border-left: 2px solid rgba(79,156,249,0.3);
+  }
+
+  .step p { margin-bottom: 6px; font-size: 0.88rem; }
+  .step .eq { font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+
+  /* DIFFICULTY */
+  .diff-easy { background: rgba(52,211,153,0.12); color: var(--accent3); border: 1px solid rgba(52,211,153,0.2); }
+  .diff-med { background: rgba(251,191,36,0.12); color: var(--highlight); border: 1px solid rgba(251,191,36,0.2); }
+  .diff-hard { background: rgba(248,113,113,0.12); color: var(--danger); border: 1px solid rgba(248,113,113,0.2); }
+  .num-easy { background: rgba(52,211,153,0.15); color: var(--accent3); }
+  .num-med { background: rgba(251,191,36,0.15); color: var(--highlight); }
+  .num-hard { background: rgba(248,113,113,0.15); color: var(--danger); }
+
+  /* SUMMARY BOX */
+  .summary {
+    background: linear-gradient(135deg, rgba(79,156,249,0.08), rgba(167,139,250,0.08));
+    border: 1px solid rgba(79,156,249,0.2);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 40px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  @media(max-width: 520px) {
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+
+  .summary-item {
+    background: rgba(0,0,0,0.25);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+  }
+
+  .summary-item .s-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .summary-item .s-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 40px 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer strong { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 999;
+    transition: width 0.1s;
+  }
+
+  /* SCROLL TO TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.3s;
+    font-size: 1.1rem;
+    z-index: 100;
+  }
+
+  .scroll-top.visible { opacity: 1; }
+  .scroll-top:hover { background: rgba(79,156,249,0.15); border-color: var(--accent); }
+
+  ul.content-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  ul.content-list li {
+    padding: 6px 0;
+    font-size: 0.92rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  ul.content-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge">📡 Monitoria de Física — 2º Ano EM</div>
+    <h1>Lei dos Gases Gerais</h1>
+    <p class="subtitle">Material preparado por <strong>Vini</strong> · Estude no seu ritmo 🚀</p>
+  </header>
+
+  <!-- INTRODUÇÃO -->
+  <div class="card">
+    <div class="section-title">
+      <span class="icon" style="background:rgba(79,156,249,0.15); color:var(--accent);">📘</span>
+      O que vamos estudar?
+    </div>
+    <ul class="content-list">
+      <li>O que são variáveis de estado de um gás</li>
+      <li>Lei de Boyle-Mariotte (transformação isotérmica)</li>
+      <li>Lei de Charles-Gay-Lussac — Parte 1 (transformação isobárica)</li>
+      <li>Lei de Gay-Lussac — Parte 2 (transformação isocórica)</li>
+      <li>Lei Geral dos Gases (combinando tudo)</li>
+      <li>Temperatura na escala absoluta (Kelvin)</li>
+      <li>14 exercícios variados com gabarito completo</li>
+    </ul>
+  </div>
+
+  <!-- VARIÁVEIS DE ESTADO -->
+  <div class="card" style="animation-delay:0.1s">
+    <div class="section-title">
+      <span class="icon" style="background:rgba(167,139,250,0.15); color:var(--accent2);">⚗️</span>
+      Variáveis de Estado de um Gás
+    </div>
+    <p style="font-size:0.92rem; color:#94a3b8; margin-bottom:18px;">Um gás é completamente descrito por três grandezas físicas. Se você souber duas delas, poderá encontrar a terceira usando as leis dos gases.</p>
+    <table class="var-table">
+      <thead>
+        <tr>
+          <th>Símbolo</th>
+          <th>Grandeza</th>
+          <th>Unidade SI</th>
+          <th>Outras unidades comuns</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>P</td>
+          <td>Pressão</td>
+          <td>Pascal (Pa)</td>
+          <td>atm, mmHg, cmHg</td>
+        </tr>
+        <tr>
+          <td>V</td>
+          <td>Volume</td>
+          <td>Metro cúbico (m³)</td>
+          <td>litro (L), mL, cm³</td>
+        </tr>
+        <tr>
+          <td>T</td>
+          <td>Temperatura</td>
+          <td>Kelvin (K)</td>
+          <td>°C (mas NUNCA use °C nas fórmulas!)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="alert">
+      <strong>⚠️ Atenção:</strong> Nas leis dos gases, a temperatura <strong>SEMPRE</strong> deve estar em Kelvin! A conversão é: <strong>T(K) = T(°C) + 273</strong>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- LEI DE BOYLE -->
+  <div class="section-title" style="margin-bottom:16px;">
+    <span class="icon" style="background:rgba(79,156,249,0.15); color:var(--accent);">🔵</span>
+    Transformações Gasosas
+  </div>
+
+  <div class="law-grid">
+    <div class="law-card boyle">
+      <div class="law-name">🔵 Lei de Boyle-Mariotte</div>
+      <div class="law-subtitle">Transformação Isotérmica (T = constante)</div>
+      <p class="law-desc">Quando a <strong>temperatura</strong> de uma quantidade de gás é mantida <strong>constante</strong>, pressão e volume variam de forma inversamente proporcional: se a pressão dobra, o volume cai pela metade.</p>
+      <div class="formula boyle">P₁ · V₁ = P₂ · V₂</div>
+      <div class="condition"><strong>Condição:</strong> T = constante e mesma quantidade de gás (n = cte)</div>
+      <div class="tip"><strong>💡 Memorize assim:</strong> "Isotérmica = mesma temperatura. Iso = igual, térmica = calor/temperatura."</div>
+    </div>
+
+    <div class="law-card charles">
+      <div class="law-name">🔴 Lei de Charles (1ª Lei de Gay-Lussac)</div>
+      <div class="law-subtitle">Transformação Isobárica (P = constante)</div>
+      <p class="law-desc">Quando a <strong>pressão</strong> é mantida <strong>constante</strong>, volume e temperatura são diretamente proporcionais: ao aquecer o gás, ele se expande; ao resfriar, ele se contrai.</p>
+      <div class="formula charles">V₁/T₁ = V₂/T₂</div>
+      <div class="condition"><strong>Condição:</strong> P = constante e T em Kelvin!</div>
+      <div class="tip"><strong>💡 Memorize assim:</strong> "Isobárica = mesma pressão (baro = pressão em grego)."</div>
+    </div>
+
+    <div class="law-card gay">
+      <div class="law-name">🟢 Lei de Gay-Lussac (2ª Lei de Gay-Lussac)</div>
+      <div class="law-subtitle">Transformação Isocórica / Isovolumérica (V = constante)</div>
+      <p class="law-desc">Quando o <strong>volume</strong> é mantido <strong>constante</strong>, pressão e temperatura são diretamente proporcionais: ao aquecer o gás dentro de um recipiente rígido, a pressão aumenta.</p>
+      <div class="formula gay">P₁/T₁ = P₂/T₂</div>
+      <div class="condition"><strong>Condição:</strong> V = constante e T em Kelvin!</div>
+      <div class="tip"><strong>💡 Memorize assim:</strong> "Isocórica = mesmo volume (do grego: iso = igual, koros = espaço)."</div>
+    </div>
+
+    <div class="law-card general">
+      <div class="law-name">⭐ Lei Geral dos Gases</div>
+      <div class="law-subtitle">Nenhuma variável é constante!</div>
+      <p class="law-desc">Quando <strong>pressão, volume e temperatura</strong> variam ao mesmo tempo, usamos a lei geral, que é uma combinação de todas as transformações anteriores.</p>
+      <div class="formula general">(P₁ · V₁) / T₁ = (P₂ · V₂) / T₂</div>
+      <div class="condition"><strong>Condição:</strong> Mesma quantidade de gás (n = cte) e T em Kelvin!</div>
+      <div class="tip"><strong>💡 Dica:</strong> As leis particulares são casos especiais desta! Basta "cortar" a variável constante dos dois lados.</div>
+    </div>
+  </div>
+
+  <!-- RESUMÃO -->
+  <div class="summary" style="margin-top:32px;">
+    <div class="section-title" style="margin-bottom:8px;">
+      <span class="icon" style="background:rgba(79,156,249,0.15); color:var(--accent);">📋</span>
+      Resumão das Fórmulas
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="s-label">🔵 Isotérmica (T=cte)</div>
+        <div class="s-formula" style="color:var(--accent);">P₁V₁ = P₂V₂</div>
+      </div>
+      <div class="summary-item">
+        <div class="s-label">🔴 Isobárica (P=cte)</div>
+        <div class="s-formula" style="color:var(--danger);">V₁/T₁ = V₂/T₂</div>
+      </div>
+      <div class="summary-item">
+        <div class="s-label">🟢 Isocórica (V=cte)</div>
+        <div class="s-formula" style="color:var(--accent3);">P₁/T₁ = P₂/T₂</div>
+      </div>
+      <div class="summary-item">
+        <div class="s-label">⭐ Lei Geral</div>
+        <div class="s-formula" style="color:var(--highlight);">P₁V₁/T₁ = P₂V₂/T₂</div>
+      </div>
+    </div>
+    <div class="alert" style="margin-top:16px;">
+      <strong>⚠️ Regra de ouro:</strong> Antes de qualquer cálculo, converta a temperatura para Kelvin: <strong>T(K) = °C + 273</strong>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- EXERCISES SECTION -->
+  <div class="exercises-section">
+    <div class="section-title">
+      <span class="icon" style="background:rgba(251,191,36,0.15); color:var(--highlight);">✏️</span>
+      Lista de Exercícios
+    </div>
+    <p style="font-size:0.9rem; color:var(--muted); margin-bottom:28px;">14 questões variadas — tente resolver antes de ver o gabarito! Clique em <strong style="color:var(--accent)">Ver Gabarito</strong> para conferir a resolução completa.</p>
+
+    <!-- EX 1 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-easy">01</span>
+        <div>
+          <span class="ex-tag diff-easy">Fácil</span>
+          <span class="ex-tag" style="background:rgba(79,156,249,0.1); color:var(--accent); border:1px solid rgba(79,156,249,0.2);">Isotérmica</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um gás ocupa um volume de <strong>4 L</strong> sob pressão de <strong>3 atm</strong>. Mantendo a temperatura constante, qual será o volume do gás quando a pressão for reduzida para <strong>2 atm</strong>?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Dados:</strong> P₁ = 3 atm, V₁ = 4 L, P₂ = 2 atm, V₂ = ?</p>
+          <p><strong>Lei de Boyle (T = cte):</strong></p>
+          <p class="eq">P₁ · V₁ = P₂ · V₂</p>
+          <p class="eq">3 · 4 = 2 · V₂</p>
+          <p class="eq">12 = 2 · V₂</p>
+          <p class="eq">V₂ = 6 L</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: V₂ = 6 L</span>
+      </div>
+    </div>
+
+    <!-- EX 2 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-easy">02</span>
+        <div>
+          <span class="ex-tag diff-easy">Fácil</span>
+          <span class="ex-tag" style="background:rgba(248,113,113,0.1); color:var(--danger); border:1px solid rgba(248,113,113,0.2);">Isobárica</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um gás ocupa <strong>10 L</strong> a uma temperatura de <strong>27°C</strong>. Mantendo a pressão constante, qual será o volume quando a temperatura for elevada para <strong>127°C</strong>?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão para Kelvin:</strong></p>
+          <p class="eq">T₁ = 27 + 273 = 300 K</p>
+          <p class="eq">T₂ = 127 + 273 = 400 K</p>
+          <p><strong>Lei de Charles (P = cte):</strong></p>
+          <p class="eq">V₁/T₁ = V₂/T₂</p>
+          <p class="eq">10/300 = V₂/400</p>
+          <p class="eq">V₂ = (10 × 400)/300 = 13,3 L</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: V₂ ≈ 13,3 L</span>
+      </div>
+    </div>
+
+    <!-- EX 3 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-easy">03</span>
+        <div>
+          <span class="ex-tag diff-easy">Fácil</span>
+          <span class="ex-tag" style="background:rgba(52,211,153,0.1); color:var(--accent3); border:1px solid rgba(52,211,153,0.2);">Isocórica</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um gás em um recipiente rígido está a <strong>2 atm</strong> e <strong>27°C</strong>. A temperatura é aumentada para <strong>327°C</strong>. Qual será a nova pressão?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão para Kelvin:</strong></p>
+          <p class="eq">T₁ = 27 + 273 = 300 K</p>
+          <p class="eq">T₂ = 327 + 273 = 600 K</p>
+          <p><strong>Lei de Gay-Lussac (V = cte):</strong></p>
+          <p class="eq">P₁/T₁ = P₂/T₂</p>
+          <p class="eq">2/300 = P₂/600</p>
+          <p class="eq">P₂ = (2 × 600)/300 = 4 atm</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: P₂ = 4 atm</span>
+      </div>
+    </div>
+
+    <!-- EX 4 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-med">04</span>
+        <div>
+          <span class="ex-tag diff-med">Médio</span>
+          <span class="ex-tag" style="background:rgba(251,191,36,0.1); color:var(--highlight); border:1px solid rgba(251,191,36,0.2);">Lei Geral</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um gás ocupa <strong>8 L</strong> a <strong>2 atm</strong> e <strong>27°C</strong>. Ele é levado a um estado onde a temperatura é <strong>77°C</strong> e a pressão é <strong>4 atm</strong>. Calcule o novo volume.
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão para Kelvin:</strong></p>
+          <p class="eq">T₁ = 27 + 273 = 300 K</p>
+          <p class="eq">T₂ = 77 + 273 = 350 K</p>
+          <p><strong>Lei Geral dos Gases:</strong></p>
+          <p class="eq">P₁V₁/T₁ = P₂V₂/T₂</p>
+          <p class="eq">(2 × 8)/300 = (4 × V₂)/350</p>
+          <p class="eq">16/300 = 4V₂/350</p>
+          <p class="eq">V₂ = (16 × 350)/(300 × 4) = 5600/1200 ≈ 4,67 L</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: V₂ ≈ 4,67 L</span>
+      </div>
+    </div>
+
+    <!-- EX 5 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-easy">05</span>
+        <div>
+          <span class="ex-tag diff-easy">Fácil</span>
+          <span class="ex-tag" style="background:rgba(79,156,249,0.1); color:var(--accent); border:1px solid rgba(79,156,249,0.2);">Isotérmica</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Uma seringa contém <strong>60 mL</strong> de ar a <strong>1 atm</strong>. O êmbolo é empurrado até que o volume seja reduzido a <strong>20 mL</strong>, a temperatura permanece constante. Qual é a pressão final?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Dados:</strong> P₁ = 1 atm, V₁ = 60 mL, V₂ = 20 mL, P₂ = ?</p>
+          <p><strong>Lei de Boyle (T = cte):</strong></p>
+          <p class="eq">P₁ · V₁ = P₂ · V₂</p>
+          <p class="eq">1 × 60 = P₂ × 20</p>
+          <p class="eq">P₂ = 60/20 = 3 atm</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: P₂ = 3 atm</span>
+      </div>
+    </div>
+
+    <!-- EX 6 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-med">06</span>
+        <div>
+          <span class="ex-tag diff-med">Médio</span>
+          <span class="ex-tag" style="background:rgba(248,113,113,0.1); color:var(--danger); border:1px solid rgba(248,113,113,0.2);">Isobárica</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um gás ocupa <strong>15 L</strong> a <strong>0°C</strong>. Qual deve ser a temperatura final (em °C) para que o volume triplique, mantendo a pressão constante?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão:</strong> T₁ = 0 + 273 = 273 K</p>
+          <p><strong>Volume final:</strong> V₂ = 3 × 15 = 45 L</p>
+          <p><strong>Lei de Charles (P = cte):</strong></p>
+          <p class="eq">V₁/T₁ = V₂/T₂</p>
+          <p class="eq">15/273 = 45/T₂</p>
+          <p class="eq">T₂ = (45 × 273)/15 = 819 K</p>
+          <p><strong>Convertendo para °C:</strong></p>
+          <p class="eq">T₂ = 819 - 273 = 546°C</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: T₂ = 546°C</span>
+      </div>
+    </div>
+
+    <!-- EX 7 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-med">07</span>
+        <div>
+          <span class="ex-tag diff-med">Médio</span>
+          <span class="ex-tag" style="background:rgba(52,211,153,0.1); color:var(--accent3); border:1px solid rgba(52,211,153,0.2);">Isocórica</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        A pressão de um gás em recipiente rígido é de <strong>5 atm</strong> a <strong>127°C</strong>. Para que a pressão caia para <strong>2 atm</strong>, qual deve ser a temperatura final em <strong>°C</strong>?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão:</strong> T₁ = 127 + 273 = 400 K</p>
+          <p><strong>Lei de Gay-Lussac (V = cte):</strong></p>
+          <p class="eq">P₁/T₁ = P₂/T₂</p>
+          <p class="eq">5/400 = 2/T₂</p>
+          <p class="eq">T₂ = (2 × 400)/5 = 160 K</p>
+          <p><strong>Convertendo para °C:</strong></p>
+          <p class="eq">T₂ = 160 - 273 = -113°C</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: T₂ = -113°C</span>
+      </div>
+    </div>
+
+    <!-- EX 8 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-med">08</span>
+        <div>
+          <span class="ex-tag diff-med">Médio</span>
+          <span class="ex-tag" style="background:rgba(251,191,36,0.1); color:var(--highlight); border:1px solid rgba(251,191,36,0.2);">Lei Geral</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um gás nas condições iniciais possui pressão de <strong>3 atm</strong>, volume de <strong>6 L</strong> e temperatura de <strong>57°C</strong>. Nas condições finais, a pressão é <strong>2 atm</strong> e a temperatura é <strong>17°C</strong>. Calcule o volume final.
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão:</strong> T₁ = 57+273=330 K | T₂ = 17+273=290 K</p>
+          <p><strong>Lei Geral:</strong></p>
+          <p class="eq">P₁V₁/T₁ = P₂V₂/T₂</p>
+          <p class="eq">(3×6)/330 = (2×V₂)/290</p>
+          <p class="eq">18/330 = 2V₂/290</p>
+          <p class="eq">V₂ = (18 × 290)/(330 × 2) = 5220/660 ≈ 7,91 L</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: V₂ ≈ 7,91 L</span>
+      </div>
+    </div>
+
+    <!-- EX 9 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-hard">09</span>
+        <div>
+          <span class="ex-tag diff-hard">Difícil</span>
+          <span class="ex-tag" style="background:rgba(79,156,249,0.1); color:var(--accent); border:1px solid rgba(79,156,249,0.2);">Isotérmica</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um mergulhador está a <strong>30 m</strong> de profundidade, onde a pressão é de <strong>4 atm</strong>. Uma bolha de ar com volume de <strong>5 cm³</strong> sobe até a superfície (pressão de <strong>1 atm</strong>), sem mudança de temperatura. Qual o volume da bolha na superfície?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Dados:</strong> P₁ = 4 atm, V₁ = 5 cm³, P₂ = 1 atm, T = cte</p>
+          <p><strong>Lei de Boyle:</strong></p>
+          <p class="eq">P₁ · V₁ = P₂ · V₂</p>
+          <p class="eq">4 × 5 = 1 × V₂</p>
+          <p class="eq">V₂ = 20 cm³</p>
+          <p><em style="color:var(--muted)">Note que o volume quadruplicou! É por isso que mergulhadores NUNCA prendem a respiração ao subir — os pulmões poderiam se romper.</em></p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: V₂ = 20 cm³</span>
+      </div>
+    </div>
+
+    <!-- EX 10 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-med">10</span>
+        <div>
+          <span class="ex-tag diff-med">Médio</span>
+          <span class="ex-tag" style="background:rgba(248,113,113,0.1); color:var(--danger); border:1px solid rgba(248,113,113,0.2);">Isobárica</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um balão de ar quente tem volume de <strong>200 m³</strong> quando o ar interno está a <strong>27°C</strong>. O ar é aquecido até <strong>127°C</strong>, mantendo a pressão constante. Qual o novo volume do balão?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão:</strong> T₁ = 300 K | T₂ = 400 K</p>
+          <p><strong>Lei de Charles (P = cte):</strong></p>
+          <p class="eq">V₁/T₁ = V₂/T₂</p>
+          <p class="eq">200/300 = V₂/400</p>
+          <p class="eq">V₂ = (200 × 400)/300 ≈ 266,7 m³</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: V₂ ≈ 266,7 m³</span>
+      </div>
+    </div>
+
+    <!-- EX 11 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-hard">11</span>
+        <div>
+          <span class="ex-tag diff-hard">Difícil</span>
+          <span class="ex-tag" style="background:rgba(251,191,36,0.1); color:var(--highlight); border:1px solid rgba(251,191,36,0.2);">Lei Geral</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um gás ocupa <strong>12 L</strong> a <strong>47°C</strong> e <strong>5 atm</strong>. Nas condições normais (T = <strong>0°C</strong> e P = <strong>1 atm</strong>), qual seria o volume desse gás?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão:</strong> T₁ = 47+273 = 320 K | T₂ = 0+273 = 273 K</p>
+          <p><strong>Lei Geral:</strong></p>
+          <p class="eq">P₁V₁/T₁ = P₂V₂/T₂</p>
+          <p class="eq">(5×12)/320 = (1×V₂)/273</p>
+          <p class="eq">60/320 = V₂/273</p>
+          <p class="eq">V₂ = (60 × 273)/320 = 16380/320 ≈ 51,2 L</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: V₂ ≈ 51,2 L</span>
+      </div>
+    </div>
+
+    <!-- EX 12 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-hard">12</span>
+        <div>
+          <span class="ex-tag diff-hard">Difícil</span>
+          <span class="ex-tag" style="background:rgba(52,211,153,0.1); color:var(--accent3); border:1px solid rgba(52,211,153,0.2);">Isocórica</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um cilindro hermético contém gás a <strong>27°C</strong> e <strong>6 atm</strong>. O cilindro pode suportar no máximo <strong>10 atm</strong>. Qual é a temperatura máxima (em °C) que o gás pode atingir sem romper o cilindro?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão:</strong> T₁ = 27+273 = 300 K</p>
+          <p><strong>Gay-Lussac (V = cte):</strong></p>
+          <p class="eq">P₁/T₁ = P₂/T₂</p>
+          <p class="eq">6/300 = 10/T₂</p>
+          <p class="eq">T₂ = (10 × 300)/6 = 500 K</p>
+          <p><strong>Convertendo:</strong></p>
+          <p class="eq">T₂ = 500 - 273 = 227°C</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: T_máx = 227°C</span>
+      </div>
+    </div>
+
+    <!-- EX 13 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        <span class="ex-number num-hard">13</span>
+        <div>
+          <span class="ex-tag diff-hard">Difícil</span>
+          <span class="ex-tag" style="background:rgba(251,191,36,0.1); color:var(--highlight); border:1px solid rgba(251,191,36,0.2);">Lei Geral</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um gás ideal passa por duas transformações. No estado 1: P₁ = <strong>4 atm</strong>, V₁ = <strong>3 L</strong>, T₁ = <strong>300 K</strong>. No estado 2: a temperatura dobra e o volume é reduzido à metade. Qual é a pressão P₂?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Dados calculados:</strong></p>
+          <p class="eq">T₂ = 2 × 300 = 600 K</p>
+          <p class="eq">V₂ = 3/2 = 1,5 L</p>
+          <p><strong>Lei Geral:</strong></p>
+          <p class="eq">P₁V₁/T₁ = P₂V₂/T₂</p>
+          <p class="eq">(4×3)/300 = (P₂×1,5)/600</p>
+          <p class="eq">12/300 = 1,5P₂/600</p>
+          <p class="eq">P₂ = (12 × 600)/(300 × 1,5) = 7200/450 = 16 atm</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: P₂ = 16 atm</span>
+      </div>
+    </div>
+
+    <!-- EX 14 -->
+    <div class="ex-card" style="border-color: rgba(167,139,250,0.3);">
+      <div class="ex-header">
+        <span class="ex-number" style="background:rgba(167,139,250,0.15); color:var(--accent2);">14</span>
+        <div>
+          <span class="ex-tag" style="background:rgba(167,139,250,0.1); color:var(--accent2); border:1px solid rgba(167,139,250,0.2);">🏆 Desafio</span>
+          <span class="ex-tag" style="background:rgba(251,191,36,0.1); color:var(--highlight); border:1px solid rgba(251,191,36,0.2);">Lei Geral</span>
+        </div>
+      </div>
+      <div class="ex-body">
+        Um gás está inicialmente a <strong>47°C</strong>, <strong>2 atm</strong> e <strong>10 L</strong>. Ele é submetido a uma transformação em que a pressão aumenta <strong>50%</strong> e o volume diminui <strong>20%</strong>. Qual é a temperatura final em <strong>°C</strong>?
+      </div>
+      <button class="gabarito-toggle" onclick="toggleGabarito(this)">
+        👁 Ver Gabarito
+      </button>
+      <div class="gabarito-box">
+        <div class="step">
+          <p><strong>Conversão:</strong> T₁ = 47+273 = 320 K</p>
+          <p><strong>Calculando P₂ e V₂:</strong></p>
+          <p class="eq">P₂ = 2 × 1,5 = 3 atm</p>
+          <p class="eq">V₂ = 10 × 0,8 = 8 L</p>
+          <p><strong>Lei Geral → isolando T₂:</strong></p>
+          <p class="eq">P₁V₁/T₁ = P₂V₂/T₂</p>
+          <p class="eq">T₂ = T₁ × (P₂V₂)/(P₁V₁)</p>
+          <p class="eq">T₂ = 320 × (3×8)/(2×10)</p>
+          <p class="eq">T₂ = 320 × 24/20 = 320 × 1,2 = 384 K</p>
+          <p><strong>Convertendo:</strong></p>
+          <p class="eq">T₂ = 384 - 273 = 111°C</p>
+        </div>
+        <span class="answer-highlight">✅ Resposta: T₂ = 111°C</span>
+      </div>
+    </div>
+
+  </div><!-- end exercises -->
+
+  <div class="divider"></div>
+
+  <!-- DICAS FINAIS -->
+  <div class="card">
+    <div class="section-title">
+      <span class="icon" style="background:rgba(52,211,153,0.15); color:var(--accent3);">🎯</span>
+      Dicas para não errar na prova
+    </div>
+    <ul class="content-list">
+      <li>Sempre converta °C para Kelvin antes de calcular (T(K) = °C + 273)</li>
+      <li>Identifique qual variável é constante para escolher a lei correta</li>
+      <li>Se nada é constante, use a Lei Geral — ela sempre funciona!</li>
+      <li>Verifique se as unidades de pressão e volume são iguais nos dois estados</li>
+      <li>Faça uma análise qualitativa: se a pressão aumenta e T é constante, o volume deve diminuir (Boyle)</li>
+      <li>Em questões de piscina/mergulho, lembre que a cada ~10 m de profundidade a pressão aumenta 1 atm</li>
+    </ul>
+  </div>
+
+  <footer>
+    Material de monitoria preparado por <strong>Vini</strong> 🧪<br>
+    <span style="margin-top:6px; display:block;">Bons estudos a todos! 🚀</span>
+  </footer>
+
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+  });
+
+  // Toggle gabarito
+  function toggleGabarito(btn) {
+    const box = btn.nextElementSibling;
+    const isShown = box.classList.toggle('show');
+    btn.innerHTML = isShown ? '🙈 Ocultar Gabarito' : '👁 Ver Gabarito';
+  }
+</script>
+</body>
+</html>
